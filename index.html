@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Roleta de Prêmios</title>
+    <meta charset="UTF-8">
+    <style>
+        /* Estilo básico para o círculo da roleta */
+        #canvas { border: 2px solid #333; border-radius: 50%; }
+    </style>
+</head>
+<body>
+    <h1>Boa sorte!</h1>
+    <canvas id="canvas" width="300" height="300"></canvas><br>
+    <button onclick="girar()">GIRAR AGORA!</button>
+
+    <script>
+        // Captura os dados que enviaremos pelo n8n via URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const loja = urlParams.get('loja');
+        const user = urlParams.get('user');
+
+        function girar() {
+            // Lógica de animação da roleta (simplificada)
+            const premio = "Desconto de 10%"; // Aqui entra o seu sorteio
+            
+            alert("Você ganhou: " + premio);
+
+            // AQUI É O PULO DO GATO: Enviar para o n8n
+            // Substitua 'SUA_URL_WEBHOOK' pela URL que vamos criar no n8n
+            fetch('SUA_URL_WEBHOOK', {
+                method: 'POST',
+                body: JSON.stringify({
+                    loja_ID: loja,
+                    Telegram_ID: user,
+                    resultado: premio
+                })
+            });
+        }
+    </script>
+</body>
+</html>
